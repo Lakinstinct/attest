@@ -1,0 +1,718 @@
+{
+  "schema": "attest.report/1",
+  "tool": {
+    "name": "attest",
+    "version": "1.00"
+  },
+  "generated_at": "2026-12-24T23:31:19Z",
+  "started_at": "2026-12-24T23:31:16Z",
+  "duration_ms": 3318,
+  "targets": {
+    "repo": {
+      "input": "https://github.com/lakshanir8/Ingato",
+      "path": "/tmp/attest-clone-qlgyhyqp",
+      "source": "clone",
+      "remote": "https://github.com/lakshanir8/Ingato",
+      "branch": "main",
+      "log": "cloned https://github.com/lakshanir8/Ingato (depth 80)"
+    },
+    "url": "https://kstudio.pages.dev",
+    "supabase": {
+      "url": null,
+      "key_present": false
+    },
+    "build_dir": null
+  },
+  "environment": {
+    "python": "3.10",
+    "platform": "linux"
+  },
+  "overall": {
+    "verdict": "fail",
+    "headline": "1 of 9 checks failed",
+    "measured": 8,
+    "not_measured": [
+      "rls"
+    ],
+    "counts": {
+      "pass": 4,
+      "warn": 3,
+      "fail": 1,
+      "not_measured": 1,
+      "error": 0
+    },
+    "findings": 13
+  },
+  "checks": [
+    {
+      "id": "secrets",
+      "title": "Committed secrets and keys",
+      "verdict": "pass",
+      "measured": true,
+      "summary": "no secret matched 15 rules across 50 files (1 skipped: lockfiles, vendored, binary or over 1 MB)",
+      "tool": "builtin ruleset v1 (gitleaks not installed)",
+      "duration_ms": 597,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [
+        {
+          "kind": "line",
+          "location": "test/studio-runner-token.test.mjs@4b5beb9dea:1",
+          "excerpt": "const TOKEN = 'runn... (len=36, sha256:74e1599b)';",
+          "detail": {
+            "rule": "generic-assignment",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "test/studio.test.mjs@25bcfde1b5:1",
+          "excerpt": "await rej(S.register(db, T0, { site: 'x.example', fp: 'a1b2c3d4', token: 'cfat... (len=21, sha256:7edbc4e9)' }), 422, /never accepted/);",
+          "detail": {
+            "rule": "generic-assignment",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "rotation-runner/test/config-log.test.mjs@b73753838f:1",
+          "excerpt": "log.warn('pem', { key: '----... (len=27, sha256:3021d90e)' });",
+          "detail": {
+            "rule": "private-key",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "rotation-runner/test/github.test.mjs@b73753838f:1",
+          "excerpt": "if (u.pathname === '/app/installations/' + INSTALL + '/access_tokens' && method === 'POST') return mintOk ? send({ token: 'ghs_... (len=37, sha256:97159d87)', expires_at: '2026-12-18T01:00:00Z' }) : send({ message: 'Bad credentials' }, 401);",
+          "detail": {
+            "rule": "generic-assignment",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "rotation-runner/test/ingato.test.mjs@b73753838f:1",
+          "excerpt": "const client = (s, token = 'rota... (len=31, sha256:2fdc7f55)') => createIngato({ baseUrl: 'https://ingato.example', token, fetch: s.fetch });",
+          "detail": {
+            "rule": "generic-assignment",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "test/features.test.mjs@06f88627a5:1",
+          "excerpt": "const r = await scanText('----... (len=31, sha256:8bcac790)\\napi_key: \"Xk9fQ2mZ7pLw3RtVb8NcYh4Ud6\"'); assert.deepEqual(r.map(x => x.rule), ['private-key-block', 'assigned-secret']);",
+          "detail": {
+            "rule": "private-key",
+            "informational": true
+          }
+        }
+      ],
+      "notes": [
+        "history scan covered the last 200 commits across all branches",
+        "6 match(es) in test, fixture, mock or documentation paths are listed here as informational only and did not affect the verdict: generic-assignment at test/studio-runner-token.test.mjs@4b5beb9dea:1; generic-assignment at test/studio.test.mjs@25bcfde1b5:1; private-key at rotation-runner/test/config-log.test.mjs@b73753838f:1; generic-assignment at rotation-runner/test/github.test.mjs@b73753838f:1; generic-assignment at rotation-runner/test/ingato.test.mjs@b73753838f:1; private-key at test/features.test.mjs@06f88627a5:1"
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependency vulnerabilities",
+      "verdict": "warn",
+      "measured": true,
+      "summary": "3 advisory match(es) across 25 package version(s)",
+      "tool": "OSV.dev querybatch (open API, no key)",
+      "duration_ms": 776,
+      "worst_severity": "medium",
+      "findings": [
+        {
+          "check": "dependencies",
+          "title": "GHSA-3f6p-5ww8-9rcr in mysql2@3.11.3",
+          "severity": "medium",
+          "detail": "MySQL2: Auth Plugin Downgrade to mysql_clear_password Leaks Plaintext Credentials. Fixed in: no fixed version published.",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "location": "npm mysql2@3.11.3",
+              "excerpt": "GHSA-3f6p-5ww8-9rcr: MySQL2: Auth Plugin Downgrade to mysql_clear_password Leaks Plaintext Credentials",
+              "detail": {
+                "advisory": "GHSA-3f6p-5ww8-9rcr",
+                "aliases": "-",
+                "manifest": "package-lock.json",
+                "fixed_in": []
+              }
+            }
+          ]
+        },
+        {
+          "check": "dependencies",
+          "title": "GHSA-f763-mv98-7rv9 in mysql2@3.11.3",
+          "severity": "medium",
+          "detail": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode. Fixed in: no fixed version published.",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "location": "npm mysql2@3.11.3",
+              "excerpt": "GHSA-f763-mv98-7rv9: mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
+              "detail": {
+                "advisory": "GHSA-f763-mv98-7rv9",
+                "aliases": "-",
+                "manifest": "package-lock.json",
+                "fixed_in": []
+              }
+            }
+          ]
+        },
+        {
+          "check": "dependencies",
+          "title": "GHSA-rgwj-5xj2-c3m3 in mysql2@3.11.3",
+          "severity": "medium",
+          "detail": "MySQL2: Unbounded zlib inflate in compressed MySQL protocol handler allows decompression-bomb DoS. Fixed in: no fixed version published.",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "location": "npm mysql2@3.11.3",
+              "excerpt": "GHSA-rgwj-5xj2-c3m3: MySQL2: Unbounded zlib inflate in compressed MySQL protocol handler allows decompression-bomb DoS",
+              "detail": {
+                "advisory": "GHSA-rgwj-5xj2-c3m3",
+                "aliases": "-",
+                "manifest": "package-lock.json",
+                "fixed_in": []
+              }
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "metadata",
+          "location": "npm mysql2@3.11.3",
+          "excerpt": "GHSA-3f6p-5ww8-9rcr: MySQL2: Auth Plugin Downgrade to mysql_clear_password Leaks Plaintext Credentials",
+          "detail": {
+            "advisory": "GHSA-3f6p-5ww8-9rcr",
+            "aliases": "-",
+            "manifest": "package-lock.json",
+            "fixed_in": []
+          }
+        },
+        {
+          "kind": "metadata",
+          "location": "npm mysql2@3.11.3",
+          "excerpt": "GHSA-f763-mv98-7rv9: mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
+          "detail": {
+            "advisory": "GHSA-f763-mv98-7rv9",
+            "aliases": "-",
+            "manifest": "package-lock.json",
+            "fixed_in": []
+          }
+        },
+        {
+          "kind": "metadata",
+          "location": "npm mysql2@3.11.3",
+          "excerpt": "GHSA-rgwj-5xj2-c3m3: MySQL2: Unbounded zlib inflate in compressed MySQL protocol handler allows decompression-bomb DoS",
+          "detail": {
+            "advisory": "GHSA-rgwj-5xj2-c3m3",
+            "aliases": "-",
+            "manifest": "package-lock.json",
+            "fixed_in": []
+          }
+        }
+      ],
+      "notes": [
+        "queried 25 package version(s) against OSV"
+      ]
+    },
+    {
+      "id": "licences",
+      "title": "Licence conflicts",
+      "verdict": "pass",
+      "measured": true,
+      "summary": "GPL-3.0 repository licence, 24 dependency licence(s) read, 0 conflict(s)",
+      "tool": "SPDX fingerprint match (builtin)",
+      "duration_ms": 0,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [
+        {
+          "kind": "file",
+          "location": "LICENSE",
+          "excerpt": "GNU GENERAL PUBLIC LICENSE",
+          "detail": {
+            "spdx": "GPL-3.0"
+          }
+        }
+      ],
+      "notes": [
+        "repository licence detected: GPL-3.0 (LICENSE)",
+        "read licence metadata for 24 dependency(ies) from lockfiles"
+      ]
+    },
+    {
+      "id": "repo_standard",
+      "title": "Repository standard",
+      "verdict": "warn",
+      "measured": true,
+      "summary": "6 of 9 standard items present, 4 finding(s)",
+      "tool": "git + filesystem (builtin)",
+      "duration_ms": 13,
+      "worst_severity": "medium",
+      "findings": [
+        {
+          "check": "repo_standard",
+          "title": "Missing CODE_OF_CONDUCT",
+          "severity": "info",
+          "detail": "No code of conduct is published.",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "location": "repository root",
+              "excerpt": "none of CODE_OF_CONDUCT.md, .github/CODE_OF_CONDUCT.md present; 51 tracked files listed"
+            }
+          ]
+        },
+        {
+          "check": "repo_standard",
+          "title": "Missing ISSUE_TEMPLATE",
+          "severity": "low",
+          "detail": "Issues arrive without structure.",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "location": "repository root",
+              "excerpt": "none of .github/ISSUE_TEMPLATE, .github/ISSUE_TEMPLATE.md present; 51 tracked files listed"
+            }
+          ]
+        },
+        {
+          "check": "repo_standard",
+          "title": "Missing PULL_REQUEST_TEMPLATE",
+          "severity": "low",
+          "detail": "Pull requests arrive without a checklist.",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "location": "repository root",
+              "excerpt": "none of .github/PULL_REQUEST_TEMPLATE.md, PULL_REQUEST_TEMPLATE.md present; 51 tracked files listed"
+            }
+          ]
+        },
+        {
+          "check": "repo_standard",
+          "title": "No tagged release",
+          "severity": "medium",
+          "detail": "Nothing marks a released state, so a deployed build cannot be traced back to a commit.",
+          "evidence": [
+            {
+              "kind": "command",
+              "location": "git tag --list",
+              "excerpt": "(empty)",
+              "detail": {
+                "tags": 0
+              }
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "metadata",
+          "location": "repository root",
+          "excerpt": "none of CODE_OF_CONDUCT.md, .github/CODE_OF_CONDUCT.md present; 51 tracked files listed"
+        },
+        {
+          "kind": "metadata",
+          "location": "repository root",
+          "excerpt": "none of .github/ISSUE_TEMPLATE, .github/ISSUE_TEMPLATE.md present; 51 tracked files listed"
+        },
+        {
+          "kind": "metadata",
+          "location": "repository root",
+          "excerpt": "none of .github/PULL_REQUEST_TEMPLATE.md, PULL_REQUEST_TEMPLATE.md present; 51 tracked files listed"
+        },
+        {
+          "kind": "command",
+          "location": "git rev-parse --abbrev-ref HEAD",
+          "excerpt": "main",
+          "detail": {
+            "branch": "main",
+            "merge_commits": 5,
+            "tags": 0
+          }
+        },
+        {
+          "kind": "command",
+          "location": "git tag --list",
+          "excerpt": "(empty)",
+          "detail": {
+            "tags": 0
+          }
+        }
+      ],
+      "notes": [
+        "present: README -> README.md; CHANGELOG -> CHANGELOG.md; CONTRIBUTING -> CONTRIBUTING.md; SECURITY -> SECURITY.md; CI workflow -> .github/workflows; gitignore -> .gitignore"
+      ]
+    },
+    {
+      "id": "rls",
+      "title": "Supabase row level security",
+      "verdict": "not_measured",
+      "measured": false,
+      "summary": "no Supabase URL and anon key were supplied, so no table was queried (pass --supabase-url and --supabase-key, or set SUPABASE_URL and SUPABASE_ANON_KEY)",
+      "tool": "",
+      "duration_ms": 0,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [],
+      "notes": [
+        "no Supabase URL and anon key were supplied, so no table was queried (pass --supabase-url and --supabase-key, or set SUPABASE_URL and SUPABASE_ANON_KEY)"
+      ]
+    },
+    {
+      "id": "headers",
+      "title": "Security headers and CSP",
+      "verdict": "fail",
+      "measured": true,
+      "summary": "HTTP 200, 13 header(s) present, 6 finding(s)",
+      "tool": "HTTP GET (builtin)",
+      "duration_ms": 55,
+      "worst_severity": "high",
+      "findings": [
+        {
+          "check": "headers",
+          "title": "No Content-Security-Policy",
+          "severity": "high",
+          "detail": "Without a CSP the browser will execute any script an injection manages to place on the page.",
+          "evidence": [
+            {
+              "kind": "http",
+              "location": "https://kstudio.pages.dev",
+              "excerpt": "headers present: access-control-allow-origin, alt-svc, cache-control, cf-ray, connection, content-type, date, nel, referrer-policy, report-to, server, transfer-encoding, x-content-type-options"
+            }
+          ]
+        },
+        {
+          "check": "headers",
+          "title": "Missing strict-transport-security",
+          "severity": "medium",
+          "detail": "HSTS is missing, so a first request can be downgraded to http.",
+          "evidence": [
+            {
+              "kind": "http",
+              "location": "https://kstudio.pages.dev",
+              "excerpt": "header absent; response carried: access-control-allow-origin, alt-svc, cache-control, cf-ray, connection, content-type, date, nel, referrer-policy, report-to, server, transfer-encoding, x-content-type-options"
+            }
+          ]
+        },
+        {
+          "check": "headers",
+          "title": "Missing permissions-policy",
+          "severity": "info",
+          "detail": "Powerful browser features are not restricted.",
+          "evidence": [
+            {
+              "kind": "http",
+              "location": "https://kstudio.pages.dev",
+              "excerpt": "header absent; response carried: access-control-allow-origin, alt-svc, cache-control, cf-ray, connection, content-type, date, nel, referrer-policy, report-to, server, transfer-encoding, x-content-type-options"
+            }
+          ]
+        },
+        {
+          "check": "headers",
+          "title": "Missing cross-origin-opener-policy",
+          "severity": "low",
+          "detail": "No COOP, so cross-window isolation is not requested.",
+          "evidence": [
+            {
+              "kind": "http",
+              "location": "https://kstudio.pages.dev",
+              "excerpt": "header absent; response carried: access-control-allow-origin, alt-svc, cache-control, cf-ray, connection, content-type, date, nel, referrer-policy, report-to, server, transfer-encoding, x-content-type-options"
+            }
+          ]
+        },
+        {
+          "check": "headers",
+          "title": "Page can be framed",
+          "severity": "medium",
+          "detail": "Neither X-Frame-Options nor frame-ancestors is set, so the app can be clickjacked.",
+          "evidence": [
+            {
+              "kind": "http",
+              "location": "https://kstudio.pages.dev",
+              "excerpt": "no x-frame-options; csp frame-ancestors: absent"
+            }
+          ]
+        },
+        {
+          "check": "headers",
+          "title": "Version disclosure via server",
+          "severity": "info",
+          "detail": "The response names the stack, which helps an attacker pick an exploit.",
+          "evidence": [
+            {
+              "kind": "http",
+              "location": "https://kstudio.pages.dev",
+              "excerpt": "server: cloudflare"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev",
+          "excerpt": "HTTP 200",
+          "detail": {
+            "header_lines": [
+              "Date: Thu, 24 Dec 2026 23:31:18 GMT",
+              "Content-Type: text/html; charset=utf-8",
+              "Transfer-Encoding: chunked",
+              "Connection: close",
+              "Access-Control-Allow-Origin: *",
+              "Cache-Control: public, max-age=0, must-revalidate",
+              "Nel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+              "referrer-policy: strict-origin-when-cross-origin",
+              "x-content-type-options: nosniff",
+              "Report-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=lT2wgFCQjeQwixlWARIxHHZVVjCUEKUw7UOJ9%2FJ%2FQZQMnOPbIAIokLi0nmcZDGKnQ85X1d8WZ%2BxEXe0ix1CwM7gSJ1p2z%2BpIdqZMcNxbm2E41CCpeAG4zPKBZaNbjo0NOx9JHw%3D%3D\"}]}",
+              "Server: cloudflare",
+              "CF-RAY: a6f3661b1f96a114-SEA",
+              "alt-svc: h3=\":443\"; ma=86400"
+            ]
+          }
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev",
+          "excerpt": "headers present: access-control-allow-origin, alt-svc, cache-control, cf-ray, connection, content-type, date, nel, referrer-policy, report-to, server, transfer-encoding, x-content-type-options"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev",
+          "excerpt": "header absent; response carried: access-control-allow-origin, alt-svc, cache-control, cf-ray, connection, content-type, date, nel, referrer-policy, report-to, server, transfer-encoding, x-content-type-options"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev",
+          "excerpt": "x-content-type-options: nosniff"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev",
+          "excerpt": "referrer-policy: strict-origin-when-cross-origin"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev",
+          "excerpt": "header absent; response carried: access-control-allow-origin, alt-svc, cache-control, cf-ray, connection, content-type, date, nel, referrer-policy, report-to, server, transfer-encoding, x-content-type-options"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev",
+          "excerpt": "header absent; response carried: access-control-allow-origin, alt-svc, cache-control, cf-ray, connection, content-type, date, nel, referrer-policy, report-to, server, transfer-encoding, x-content-type-options"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev",
+          "excerpt": "no x-frame-options; csp frame-ancestors: absent"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev",
+          "excerpt": "server: cloudflare"
+        }
+      ],
+      "notes": [
+        "13 response headers read from https://kstudio.pages.dev (HTTP 200)"
+      ]
+    },
+    {
+      "id": "tls",
+      "title": "TLS and certificate",
+      "verdict": "pass",
+      "measured": true,
+      "summary": "TLSv1.3, cipher TLS_AES_256_GCM_SHA384, 0 finding(s)",
+      "tool": "python ssl handshake (builtin)",
+      "duration_ms": 31,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [
+        {
+          "kind": "tls",
+          "location": "kstudio.pages.dev",
+          "excerpt": "TLSv1.3, cipher TLS_AES_256_GCM_SHA384",
+          "detail": {
+            "issuer": {
+              "countryName": "US",
+              "organizationName": "Google Trust Services",
+              "commonName": "WE1"
+            },
+            "subject": {
+              "commonName": "kstudio.pages.dev"
+            },
+            "not_after": "Feb  9 19:04:40 2027 GMT",
+            "sans": [
+              [
+                "DNS",
+                "kstudio.pages.dev"
+              ],
+              [
+                "DNS",
+                "*.kstudio.pages.dev"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "http",
+          "location": "http://kstudio.pages.dev/",
+          "excerpt": "HTTP 301 -> https://kstudio.pages.dev/"
+        }
+      ],
+      "notes": [
+        "certificate expires Feb  9 19:04:40 2027 GMT (46 days)",
+        "http redirects to https"
+      ]
+    },
+    {
+      "id": "routes",
+      "title": "Debug and admin routes",
+      "verdict": "pass",
+      "measured": true,
+      "summary": "16 path(s) probed, 0 finding(s)",
+      "tool": "HTTP GET probes (builtin)",
+      "duration_ms": 895,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev",
+          "excerpt": "HTTP 200, body sha256 eb3c3463cf453748"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/.git/config",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/.env",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/.env.local",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/server-status",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/actuator/env",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/actuator/health",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/phpinfo.php",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/debug",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/console",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/swagger-ui.html",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/openapi.json",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/api-docs",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/graphql",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/admin",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/wp-admin/",
+          "excerpt": "HTTP 404"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev/.well-known/security.txt",
+          "excerpt": "HTTP 404"
+        }
+      ],
+      "notes": [
+        "16 path(s) probed with plain GET, 0 served the app shell"
+      ]
+    },
+    {
+      "id": "build_pass",
+      "title": "Per-build security pass",
+      "verdict": "warn",
+      "measured": true,
+      "summary": "5 item(s) run, 1 not run, 0 finding(s); a clean pass is not claimed while items are unrun",
+      "tool": "filesystem + git + HTTP (builtin)",
+      "duration_ms": 46,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [
+        {
+          "kind": "command",
+          "location": "git ls-files",
+          "excerpt": "no tracked .env file among 51 files"
+        },
+        {
+          "kind": "file",
+          "location": ".gitignore",
+          "excerpt": ".env rule present"
+        },
+        {
+          "kind": "command",
+          "location": "git tag --list",
+          "excerpt": "(empty; the repository standard check reports this)"
+        },
+        {
+          "kind": "file",
+          "location": ".github/workflows",
+          "excerpt": "1 workflow(s): ci.yml"
+        },
+        {
+          "kind": "http",
+          "location": "https://kstudio.pages.dev",
+          "excerpt": "request id header present: a6f366214edddfe8-SEA"
+        }
+      ],
+      "notes": [
+        "not run: built bundle secret scan (no --build-dir given)"
+      ]
+    }
+  ]
+}

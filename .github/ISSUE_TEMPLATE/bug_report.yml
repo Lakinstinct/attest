@@ -1,0 +1,30 @@
+name: Bug report
+description: A check crashed, gave a wrong verdict, or missed something
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: attest version
+      description: Output of `attest version`
+    validations:
+      required: true
+  - type: dropdown
+    id: check
+    attributes:
+      label: Check
+      options: [secrets, dependencies, licences, repo_standard, rls, headers, tls, routes, build_pass, other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The verdict you got, the verdict you expected, and the evidence block.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest reproduction
+      description: Command line, and a public target if the bug needs one. Never paste a secret value.

@@ -1,0 +1,17 @@
+name: Feature request
+description: A check or capability attest should have
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What cannot be measured today
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Which open-source tool or standard would measure it
+      description: Attest only uses free and open-source sources.
+    validations:
+      required: true

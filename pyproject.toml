@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==69.5.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attest-scan"
+version = "1.00"
+description = "One verdict per security check, with the evidence behind each one."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Attest contributors" }]
+keywords = ["security", "scanner", "secrets", "sbom", "audit", "supabase", "headers"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==8.2.0"]
+
+[project.scripts]
+attest = "attest.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Lakinstinct/attest"
+
+[tool.setuptools]
+packages = ["attest", "attest.checks", "attest.render"]

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "v*-test"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Self scan
+        run: python3 -m attest scan --repo . --checks secrets,licences,repo_standard --fail-on critical
+      - name: Build the HTML report
+        run: python3 -m attest scan --repo . --checks secrets,licences,repo_standard --html /tmp/attest.html
