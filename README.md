@@ -31,7 +31,7 @@ and found nothing.
 
 ## Install
 
-Python 3.9 or newer. No third-party packages are required.
+Python 3.10 or newer (CI runs 3.10 to 3.13). No third-party packages are required.
 
 ```bash
 git clone https://github.com/Lakinstinct/attest

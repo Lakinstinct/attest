@@ -7,7 +7,7 @@ name = "attest-scan"
 version = "1.00"
 description = "One verdict per security check, with the evidence behind each one."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "GPL-3.0-or-later" }
 authors = [{ name = "Attest contributors" }]
 keywords = ["security", "scanner", "secrets", "sbom", "audit", "supabase", "headers"]
