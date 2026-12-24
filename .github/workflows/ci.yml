@@ -14,6 +14,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # 3.9 is deliberately absent. actions/setup-python@v5 has no 3.9 build for
+        # the ubuntu-latest image (Ubuntu 26.04), so that job failed inside the
+        # action before a single test ran: "The version '3.9' with architecture
+        # 'x64' was not found for Ubuntu 26.04". The project declares
+        # requires-python >= 3.10, so the floor here is the floor it supports.
         python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
