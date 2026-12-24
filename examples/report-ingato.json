@@ -4,13 +4,13 @@
     "name": "attest",
     "version": "1.00"
   },
-  "generated_at": "2026-12-24T23:31:19Z",
-  "started_at": "2026-12-24T23:31:16Z",
-  "duration_ms": 3318,
+  "generated_at": "2026-12-24T23:31:50Z",
+  "started_at": "2026-12-24T23:31:47Z",
+  "duration_ms": 2626,
   "targets": {
     "repo": {
       "input": "https://github.com/lakshanir8/Ingato",
-      "path": "/tmp/attest-clone-qlgyhyqp",
+      "path": "/tmp/attest-clone-ber27uy5",
       "source": "clone",
       "remote": "https://github.com/lakshanir8/Ingato",
       "branch": "main",
@@ -23,6 +23,7 @@
     },
     "build_dir": null
   },
+  "command": "attest scan --repo https://github.com/lakshanir8/Ingato --url https://kstudio.pages.dev",
   "environment": {
     "python": "3.10",
     "platform": "linux"
@@ -51,7 +52,7 @@
       "measured": true,
       "summary": "no secret matched 15 rules across 50 files (1 skipped: lockfiles, vendored, binary or over 1 MB)",
       "tool": "builtin ruleset v1 (gitleaks not installed)",
-      "duration_ms": 597,
+      "duration_ms": 622,
       "worst_severity": "info",
       "findings": [],
       "evidence": [
@@ -122,7 +123,7 @@
       "measured": true,
       "summary": "3 advisory match(es) across 25 package version(s)",
       "tool": "OSV.dev querybatch (open API, no key)",
-      "duration_ms": 776,
+      "duration_ms": 552,
       "worst_severity": "medium",
       "findings": [
         {
@@ -254,7 +255,7 @@
       "measured": true,
       "summary": "6 of 9 standard items present, 4 finding(s)",
       "tool": "git + filesystem (builtin)",
-      "duration_ms": 13,
+      "duration_ms": 10,
       "worst_severity": "medium",
       "findings": [
         {
@@ -374,7 +375,7 @@
       "measured": true,
       "summary": "HTTP 200, 13 header(s) present, 6 finding(s)",
       "tool": "HTTP GET (builtin)",
-      "duration_ms": 55,
+      "duration_ms": 64,
       "worst_severity": "high",
       "findings": [
         {
@@ -463,7 +464,7 @@
           "excerpt": "HTTP 200",
           "detail": {
             "header_lines": [
-              "Date: Thu, 24 Dec 2026 23:31:18 GMT",
+              "Date: Thu, 24 Dec 2026 23:31:49 GMT",
               "Content-Type: text/html; charset=utf-8",
               "Transfer-Encoding: chunked",
               "Connection: close",
@@ -472,9 +473,9 @@
               "Nel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
               "referrer-policy: strict-origin-when-cross-origin",
               "x-content-type-options: nosniff",
-              "Report-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=lT2wgFCQjeQwixlWARIxHHZVVjCUEKUw7UOJ9%2FJ%2FQZQMnOPbIAIokLi0nmcZDGKnQ85X1d8WZ%2BxEXe0ix1CwM7gSJ1p2z%2BpIdqZMcNxbm2E41CCpeAG4zPKBZaNbjo0NOx9JHw%3D%3D\"}]}",
+              "Report-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=VFgEVUQG6kdG%2Bqi%2FC7V4wv%2Bmf9SvQcXJdGStYxPVzGUVG248%2BP%2FKKFmvO3ke%2BSGNJMUBJAhx29tPfeq5qcUW2w%2B7pA7nP6DF9hv01Gm5yDivASynyRYJZQ65UcgBrpFdQQChbg%3D%3D\"}]}",
               "Server: cloudflare",
-              "CF-RAY: a6f3661b1f96a114-SEA",
+              "CF-RAY: a6f366db0b36a372-SEA",
               "alt-svc: h3=\":443\"; ma=86400"
             ]
           }
@@ -531,7 +532,7 @@
       "measured": true,
       "summary": "TLSv1.3, cipher TLS_AES_256_GCM_SHA384, 0 finding(s)",
       "tool": "python ssl handshake (builtin)",
-      "duration_ms": 31,
+      "duration_ms": 23,
       "worst_severity": "info",
       "findings": [],
       "evidence": [
@@ -579,7 +580,7 @@
       "measured": true,
       "summary": "16 path(s) probed, 0 finding(s)",
       "tool": "HTTP GET probes (builtin)",
-      "duration_ms": 895,
+      "duration_ms": 848,
       "worst_severity": "info",
       "findings": [],
       "evidence": [
@@ -680,7 +681,7 @@
       "measured": true,
       "summary": "5 item(s) run, 1 not run, 0 finding(s); a clean pass is not claimed while items are unrun",
       "tool": "filesystem + git + HTTP (builtin)",
-      "duration_ms": 46,
+      "duration_ms": 35,
       "worst_severity": "info",
       "findings": [],
       "evidence": [
@@ -707,7 +708,7 @@
         {
           "kind": "http",
           "location": "https://kstudio.pages.dev",
-          "excerpt": "request id header present: a6f366214edddfe8-SEA"
+          "excerpt": "request id header present: a6f366e0e92d23f8-SEA"
         }
       ],
       "notes": [

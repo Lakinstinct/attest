@@ -112,6 +112,7 @@ class Report:
     generated_at: str = field(default_factory=now_iso)
     started_at: str = field(default_factory=now_iso)
     duration_ms: int = 0
+    command: str = ""
     environment: Dict[str, Any] = field(default_factory=dict)
 
     def counts(self) -> Dict[str, int]:
@@ -159,6 +160,7 @@ class Report:
             "started_at": self.started_at,
             "duration_ms": self.duration_ms,
             "targets": self.targets,
+            "command": self.command,
             "environment": self.environment,
             "overall": self.overall(),
             "checks": [c.to_dict() for c in self.checks],

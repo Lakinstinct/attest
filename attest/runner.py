@@ -41,6 +41,7 @@ def run_scan(
     build_dir: Optional[str] = None,
     only: Optional[List[str]] = None,
     history_commits: int = 200,
+    command: str = "",
 ) -> Report:
     started = time.time()
     workdir = tempfile.mkdtemp(prefix="attest-")
@@ -102,6 +103,7 @@ def run_scan(
         started_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
         generated_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         duration_ms=int((time.time() - started) * 1000),
+        command=command,
         environment={"python": "%d.%d" % (os.sys.version_info[0], os.sys.version_info[1]),
                      "platform": os.sys.platform},
     )

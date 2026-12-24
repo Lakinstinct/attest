@@ -64,6 +64,14 @@ def main(argv=None) -> int:
         build_dir=args.build_dir,
         only=only,
         history_commits=args.history_commits,
+        command="attest scan " + " ".join(
+            part for part in [
+                ("--repo %s" % args.repo) if args.repo else "",
+                ("--url %s" % args.url) if args.url else "",
+                ("--checks %s" % args.checks) if args.checks else "",
+                ("--build-dir %s" % args.build_dir) if args.build_dir else "",
+            ] if part
+        ),
     )
     data = report.to_dict()
 

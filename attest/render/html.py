@@ -51,7 +51,7 @@ def _verdict_pill(verdict: str) -> str:
 def _evidence_block(ev: Dict[str, Any]) -> str:
     detail = ev.get("detail") or {}
     extra = ""
-    if detail:
+    if detail and ev.get("kind") != "metadata":
         extra = '<pre class="detail">%s</pre>' % esc(json.dumps(detail, indent=2, ensure_ascii=False)[:2400])
     excerpt = ev.get("excerpt") or ""
     return (
@@ -266,7 +266,7 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;border-top:1px solid va
       <div class="count"><b>%(n_checks)s</b><span>checks</span></div>
       <div class="count"><b>%(n_measured)s</b><span>measured</span></div>
       <div class="count"><b>%(n_findings)s</b><span>findings</span></div>
-      <div class="count"><b>%(n_unmeasured)s</b><span>not measured</span></div>
+      <div class="count"><b>%(n_unmeasured)s</b><span>unmeasured</span></div>
     </div>
   </section>
 
@@ -284,6 +284,7 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;border-top:1px solid va
 
   <footer>
     <span>Every verdict above was measured. A check that could not run says so instead of passing.</span>
+    <span class="mono">%(command)s</span>
     <span>attest v%(version)s &middot; %(duration)s ms</span>
   </footer>
 </div>
@@ -338,4 +339,5 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;border-top:1px solid va
         "c_with": sum(1 for c in report["checks"] if c["findings"]),
         "cards": check_cards,
         "duration": report.get("duration_ms", 0),
+        "command": esc(report.get("command") or "attest scan"),
     }
