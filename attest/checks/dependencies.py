@@ -175,6 +175,13 @@ class DependencyCheck(Check):
         self.tool = "OSV.dev querybatch (open API, no key)"
         packages, unresolved = collect_packages(self.repo)
         if not packages:
+            manifests = [n for n in ("package.json", "package-lock.json", "requirements.txt",
+                                     "pyproject.toml", "go.mod", "Cargo.lock", "composer.lock")
+                         if os.path.isfile(os.path.join(self.repo, n))]
+            if manifests and not unresolved:
+                return self.result(PASS, "no third-party dependency is declared (%s), so there is "
+                                         "nothing to match against OSV" % ", ".join(manifests),
+                                   duration_ms=int((self.timer() - started) * 1000))
             reason = "no manifest with resolvable exact versions was found"
             if unresolved:
                 reason += "; %d range(s) could not be resolved without a lockfile" % len(unresolved)

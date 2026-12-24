@@ -67,3 +67,14 @@ class ScanFixtureTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DependencyEdgeTests(unittest.TestCase):
+    def test_stdlib_only_project_reports_nothing_to_check(self):
+        import os, tempfile
+        root = tempfile.mkdtemp()
+        with open(os.path.join(root, "pyproject.toml"), "w", encoding="utf-8") as fh:
+            fh.write('[project]\nname = "x"\nversion = "1.0"\n')
+        report = run_scan(repo=root, only=["dependencies"])
+        self.assertEqual(report.checks[0].verdict, "pass")
+        self.assertTrue(report.checks[0].measured)

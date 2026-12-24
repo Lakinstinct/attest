@@ -1,0 +1,392 @@
+{
+  "schema": "attest.report/1",
+  "tool": {
+    "name": "attest",
+    "version": "1.00"
+  },
+  "generated_at": "2026-12-24T23:36:08Z",
+  "started_at": "2026-12-24T23:36:07Z",
+  "duration_ms": 876,
+  "targets": {
+    "repo": {
+      "input": "https://github.com/Lakinstinct/attest",
+      "path": "/tmp/attest-clone-x06if2zq",
+      "source": "clone",
+      "remote": "https://github.com/Lakinstinct/attest",
+      "branch": "main",
+      "log": "cloned https://github.com/Lakinstinct/attest (depth 80)"
+    },
+    "url": null,
+    "supabase": {
+      "url": null,
+      "key_present": false
+    },
+    "build_dir": null
+  },
+  "command": "attest scan --repo https://github.com/Lakinstinct/attest",
+  "environment": {
+    "python": "3.10",
+    "platform": "linux"
+  },
+  "overall": {
+    "verdict": "not_measured",
+    "headline": "incomplete: 5 of 9 checks were not measured",
+    "measured": 4,
+    "not_measured": [
+      "dependencies",
+      "rls",
+      "headers",
+      "tls",
+      "routes"
+    ],
+    "counts": {
+      "pass": 2,
+      "warn": 2,
+      "fail": 0,
+      "not_measured": 5,
+      "error": 0
+    },
+    "findings": 1
+  },
+  "checks": [
+    {
+      "id": "secrets",
+      "title": "Committed secrets and keys",
+      "verdict": "pass",
+      "measured": true,
+      "summary": "no secret matched 15 rules across 40 files (0 skipped: lockfiles, vendored, binary or over 1 MB)",
+      "tool": "builtin ruleset v1 (gitleaks not installed)",
+      "duration_ms": 54,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [
+        {
+          "kind": "line",
+          "location": "tests/test_scan_fixture.py:29",
+          "excerpt": "fh.write('AWS_ACCESS_KEY_ID = \"AKIA... (len=20, sha256:c513d4b0)\"\\n')",
+          "detail": {
+            "rule": "aws-access-key",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py:9",
+          "excerpt": "hits = scan_text('aws_access_key_id = \"AKIA... (len=20, sha256:c513d4b0)\"', \"app.py\")",
+          "detail": {
+            "rule": "aws-access-key",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py:13",
+          "excerpt": "self.assertNotIn(\"AKIA... (len=20, sha256:c513d4b0)\", hits[0][\"excerpt\"])",
+          "detail": {
+            "rule": "aws-access-key",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py:24",
+          "excerpt": "hits = scan_text(\"----... (len=31, sha256:8bcac790)\", \"id_rsa\")",
+          "detail": {
+            "rule": "private-key",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py:56",
+          "excerpt": "hits = scan_text('DATABASE_URL = \"post... (len=35, sha256:dbfa8005)db.acme-cloud.net:5432/app\"', \"settings.py\")",
+          "detail": {
+            "rule": "db-url-with-password",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py:61",
+          "excerpt": "hits = scan_text('const TOKEN = \"runn... (len=31, sha256:81ed256a)\";', \"test/runner.test.mjs\")",
+          "detail": {
+            "rule": "generic-assignment",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py:66",
+          "excerpt": "hits = scan_text('x = 1\\nkey = \"AKIA... (len=20, sha256:c513d4b0)\"\\n', \"src/app.py\")",
+          "detail": {
+            "rule": "aws-access-key",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_scan_fixture.py@58578eb0df:1",
+          "excerpt": "fh.write('AWS_ACCESS_KEY_ID = \"AKIA... (len=20, sha256:c513d4b0)\"\\n')",
+          "detail": {
+            "rule": "aws-access-key",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py@58578eb0df:1",
+          "excerpt": "hits = scan_text('aws_access_key_id = \"AKIA... (len=20, sha256:c513d4b0)\"', \"app.py\")",
+          "detail": {
+            "rule": "aws-access-key",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py@58578eb0df:1",
+          "excerpt": "self.assertNotIn(\"AKIA... (len=20, sha256:c513d4b0)\", hits[0][\"excerpt\"])",
+          "detail": {
+            "rule": "aws-access-key",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py@58578eb0df:1",
+          "excerpt": "hits = scan_text(\"----... (len=31, sha256:8bcac790)\", \"id_rsa\")",
+          "detail": {
+            "rule": "private-key",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py@58578eb0df:1",
+          "excerpt": "hits = scan_text('DATABASE_URL = \"post... (len=35, sha256:dbfa8005)db.acme-cloud.net:5432/app\"', \"settings.py\")",
+          "detail": {
+            "rule": "db-url-with-password",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py@58578eb0df:1",
+          "excerpt": "hits = scan_text('const TOKEN = \"runn... (len=31, sha256:81ed256a)\";', \"test/runner.test.mjs\")",
+          "detail": {
+            "rule": "generic-assignment",
+            "informational": true
+          }
+        },
+        {
+          "kind": "line",
+          "location": "tests/test_secrets.py@58578eb0df:1",
+          "excerpt": "hits = scan_text('x = 1\\nkey = \"AKIA... (len=20, sha256:c513d4b0)\"\\n', \"src/app.py\")",
+          "detail": {
+            "rule": "aws-access-key",
+            "informational": true
+          }
+        }
+      ],
+      "notes": [
+        "history scan covered the last 200 commits across all branches",
+        "14 match(es) in test, fixture, mock or documentation paths are listed here as informational only and did not affect the verdict: aws-access-key at tests/test_scan_fixture.py:29; aws-access-key at tests/test_secrets.py:9; aws-access-key at tests/test_secrets.py:13; private-key at tests/test_secrets.py:24; db-url-with-password at tests/test_secrets.py:56; generic-assignment at tests/test_secrets.py:61; aws-access-key at tests/test_secrets.py:66; aws-access-key at tests/test_scan_fixture.py@58578eb0df:1"
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependency vulnerabilities",
+      "verdict": "not_measured",
+      "measured": false,
+      "summary": "no manifest with resolvable exact versions was found",
+      "tool": "OSV.dev querybatch (open API, no key)",
+      "duration_ms": 0,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [],
+      "notes": [
+        "no manifest with resolvable exact versions was found"
+      ]
+    },
+    {
+      "id": "licences",
+      "title": "Licence conflicts",
+      "verdict": "pass",
+      "measured": true,
+      "summary": "GPL-3.0 repository licence, 0 dependency licence(s) read, 0 conflict(s)",
+      "tool": "SPDX fingerprint match (builtin)",
+      "duration_ms": 0,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [
+        {
+          "kind": "file",
+          "location": "LICENSE",
+          "excerpt": "GNU GENERAL PUBLIC LICENSE",
+          "detail": {
+            "spdx": "GPL-3.0"
+          }
+        }
+      ],
+      "notes": [
+        "repository licence detected: GPL-3.0 (LICENSE)",
+        "read licence metadata for 0 dependency(ies) from lockfiles"
+      ]
+    },
+    {
+      "id": "repo_standard",
+      "title": "Repository standard",
+      "verdict": "warn",
+      "measured": true,
+      "summary": "9 of 9 standard items present, 1 finding(s)",
+      "tool": "git + filesystem (builtin)",
+      "duration_ms": 9,
+      "worst_severity": "low",
+      "findings": [
+        {
+          "check": "repo_standard",
+          "title": "No merge commits in history",
+          "severity": "low",
+          "detail": "Work never landed through a reviewed branch, so there is no pull-request trail.",
+          "evidence": [
+            {
+              "kind": "command",
+              "location": "git log --merges --oneline -n 200",
+              "excerpt": "(no merge commit in the last 200)",
+              "detail": {
+                "recent": [
+                  "8acaea0 ci: say why 3.9 is not in the matrix",
+                  "f66bc12 ci: test on 3.10-3.13; the runner has no 3.9 build",
+                  "34ed3d7 V1.00: report polish, false-positive filters, evidence rendering"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "location": "git rev-parse --abbrev-ref HEAD",
+          "excerpt": "main",
+          "detail": {
+            "branch": "main",
+            "merge_commits": 0,
+            "tags": 1
+          }
+        },
+        {
+          "kind": "command",
+          "location": "git log --merges --oneline -n 200",
+          "excerpt": "(no merge commit in the last 200)",
+          "detail": {
+            "recent": [
+              "8acaea0 ci: say why 3.9 is not in the matrix",
+              "f66bc12 ci: test on 3.10-3.13; the runner has no 3.9 build",
+              "34ed3d7 V1.00: report polish, false-positive filters, evidence rendering"
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "present: README -> README.md; CHANGELOG -> CHANGELOG.md; CONTRIBUTING -> CONTRIBUTING.md; SECURITY -> SECURITY.md; CODE_OF_CONDUCT -> CODE_OF_CONDUCT.md; ISSUE_TEMPLATE -> .github/ISSUE_TEMPLATE; PULL_REQUEST_TEMPLATE -> .github/PULL_REQUEST_TEMPLATE.md; CI workflow -> .github/workflows; gitignore -> .gitignore"
+      ]
+    },
+    {
+      "id": "rls",
+      "title": "Supabase row level security",
+      "verdict": "not_measured",
+      "measured": false,
+      "summary": "no Supabase URL and anon key were supplied, so no table was queried (pass --supabase-url and --supabase-key, or set SUPABASE_URL and SUPABASE_ANON_KEY)",
+      "tool": "",
+      "duration_ms": 0,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [],
+      "notes": [
+        "no Supabase URL and anon key were supplied, so no table was queried (pass --supabase-url and --supabase-key, or set SUPABASE_URL and SUPABASE_ANON_KEY)"
+      ]
+    },
+    {
+      "id": "headers",
+      "title": "Security headers and CSP",
+      "verdict": "not_measured",
+      "measured": false,
+      "summary": "no live URL given, so no response headers were read",
+      "tool": "",
+      "duration_ms": 0,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [],
+      "notes": [
+        "no live URL given, so no response headers were read"
+      ]
+    },
+    {
+      "id": "tls",
+      "title": "TLS and certificate",
+      "verdict": "not_measured",
+      "measured": false,
+      "summary": "no live URL given, so no TLS handshake was made",
+      "tool": "",
+      "duration_ms": 0,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [],
+      "notes": [
+        "no live URL given, so no TLS handshake was made"
+      ]
+    },
+    {
+      "id": "routes",
+      "title": "Debug and admin routes",
+      "verdict": "not_measured",
+      "measured": false,
+      "summary": "no live URL given, so no route was probed",
+      "tool": "",
+      "duration_ms": 0,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [],
+      "notes": [
+        "no live URL given, so no route was probed"
+      ]
+    },
+    {
+      "id": "build_pass",
+      "title": "Per-build security pass",
+      "verdict": "warn",
+      "measured": true,
+      "summary": "4 item(s) run, 2 not run, 0 finding(s); a clean pass is not claimed while items are unrun",
+      "tool": "filesystem + git + HTTP (builtin)",
+      "duration_ms": 4,
+      "worst_severity": "info",
+      "findings": [],
+      "evidence": [
+        {
+          "kind": "command",
+          "location": "git ls-files",
+          "excerpt": "no tracked .env file among 40 files"
+        },
+        {
+          "kind": "file",
+          "location": ".gitignore",
+          "excerpt": ".env rule present"
+        },
+        {
+          "kind": "command",
+          "location": "git tag --list",
+          "excerpt": "v1.00"
+        },
+        {
+          "kind": "file",
+          "location": ".github/workflows",
+          "excerpt": "1 workflow(s): ci.yml"
+        }
+      ],
+      "notes": [
+        "not run: built bundle secret scan (no --build-dir given)",
+        "not run: request id header (no URL given)"
+      ]
+    }
+  ]
+}
