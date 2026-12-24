@@ -4,13 +4,13 @@
     "name": "attest",
     "version": "1.00"
   },
-  "generated_at": "2026-12-24T23:31:50Z",
-  "started_at": "2026-12-24T23:31:47Z",
-  "duration_ms": 2626,
+  "generated_at": "2026-12-24T23:37:10Z",
+  "started_at": "2026-12-24T23:37:07Z",
+  "duration_ms": 3227,
   "targets": {
     "repo": {
       "input": "https://github.com/lakshanir8/Ingato",
-      "path": "/tmp/attest-clone-ber27uy5",
+      "path": "/tmp/attest-clone-111wz5ip",
       "source": "clone",
       "remote": "https://github.com/lakshanir8/Ingato",
       "branch": "main",
@@ -30,15 +30,15 @@
   },
   "overall": {
     "verdict": "fail",
-    "headline": "1 of 9 checks failed",
+    "headline": "2 of 9 checks failed",
     "measured": 8,
     "not_measured": [
       "rls"
     ],
     "counts": {
       "pass": 4,
-      "warn": 3,
-      "fail": 1,
+      "warn": 2,
+      "fail": 2,
       "not_measured": 1,
       "error": 0
     },
@@ -52,7 +52,7 @@
       "measured": true,
       "summary": "no secret matched 15 rules across 50 files (1 skipped: lockfiles, vendored, binary or over 1 MB)",
       "tool": "builtin ruleset v1 (gitleaks not installed)",
-      "duration_ms": 622,
+      "duration_ms": 605,
       "worst_severity": "info",
       "findings": [],
       "evidence": [
@@ -119,18 +119,18 @@
     {
       "id": "dependencies",
       "title": "Dependency vulnerabilities",
-      "verdict": "warn",
+      "verdict": "fail",
       "measured": true,
       "summary": "3 advisory match(es) across 25 package version(s)",
       "tool": "OSV.dev querybatch (open API, no key)",
-      "duration_ms": 552,
-      "worst_severity": "medium",
+      "duration_ms": 545,
+      "worst_severity": "high",
       "findings": [
         {
           "check": "dependencies",
           "title": "GHSA-3f6p-5ww8-9rcr in mysql2@3.11.3",
-          "severity": "medium",
-          "detail": "MySQL2: Auth Plugin Downgrade to mysql_clear_password Leaks Plaintext Credentials. Fixed in: no fixed version published.",
+          "severity": "high",
+          "detail": "MySQL2: Auth Plugin Downgrade to mysql_clear_password Leaks Plaintext Credentials. Fixed in: 3.22.0.",
           "evidence": [
             {
               "kind": "metadata",
@@ -140,7 +140,9 @@
                 "advisory": "GHSA-3f6p-5ww8-9rcr",
                 "aliases": "-",
                 "manifest": "package-lock.json",
-                "fixed_in": []
+                "fixed_in": [
+                  "3.22.0"
+                ]
               }
             }
           ]
@@ -148,8 +150,8 @@
         {
           "check": "dependencies",
           "title": "GHSA-f763-mv98-7rv9 in mysql2@3.11.3",
-          "severity": "medium",
-          "detail": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode. Fixed in: no fixed version published.",
+          "severity": "high",
+          "detail": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode. Fixed in: 3.25.0.",
           "evidence": [
             {
               "kind": "metadata",
@@ -157,9 +159,11 @@
               "excerpt": "GHSA-f763-mv98-7rv9: mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
               "detail": {
                 "advisory": "GHSA-f763-mv98-7rv9",
-                "aliases": "-",
+                "aliases": "CVE-2026-139877",
                 "manifest": "package-lock.json",
-                "fixed_in": []
+                "fixed_in": [
+                  "3.25.0"
+                ]
               }
             }
           ]
@@ -168,7 +172,7 @@
           "check": "dependencies",
           "title": "GHSA-rgwj-5xj2-c3m3 in mysql2@3.11.3",
           "severity": "medium",
-          "detail": "MySQL2: Unbounded zlib inflate in compressed MySQL protocol handler allows decompression-bomb DoS. Fixed in: no fixed version published.",
+          "detail": "MySQL2: Unbounded zlib inflate in compressed MySQL protocol handler allows decompression-bomb DoS. Fixed in: 3.23.1.",
           "evidence": [
             {
               "kind": "metadata",
@@ -178,7 +182,9 @@
                 "advisory": "GHSA-rgwj-5xj2-c3m3",
                 "aliases": "-",
                 "manifest": "package-lock.json",
-                "fixed_in": []
+                "fixed_in": [
+                  "3.23.1"
+                ]
               }
             }
           ]
@@ -193,7 +199,9 @@
             "advisory": "GHSA-3f6p-5ww8-9rcr",
             "aliases": "-",
             "manifest": "package-lock.json",
-            "fixed_in": []
+            "fixed_in": [
+              "3.22.0"
+            ]
           }
         },
         {
@@ -202,9 +210,11 @@
           "excerpt": "GHSA-f763-mv98-7rv9: mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
           "detail": {
             "advisory": "GHSA-f763-mv98-7rv9",
-            "aliases": "-",
+            "aliases": "CVE-2026-139877",
             "manifest": "package-lock.json",
-            "fixed_in": []
+            "fixed_in": [
+              "3.25.0"
+            ]
           }
         },
         {
@@ -215,7 +225,9 @@
             "advisory": "GHSA-rgwj-5xj2-c3m3",
             "aliases": "-",
             "manifest": "package-lock.json",
-            "fixed_in": []
+            "fixed_in": [
+              "3.23.1"
+            ]
           }
         }
       ],
@@ -375,7 +387,7 @@
       "measured": true,
       "summary": "HTTP 200, 13 header(s) present, 6 finding(s)",
       "tool": "HTTP GET (builtin)",
-      "duration_ms": 64,
+      "duration_ms": 57,
       "worst_severity": "high",
       "findings": [
         {
@@ -464,7 +476,7 @@
           "excerpt": "HTTP 200",
           "detail": {
             "header_lines": [
-              "Date: Thu, 24 Dec 2026 23:31:49 GMT",
+              "Date: Thu, 24 Dec 2026 23:37:09 GMT",
               "Content-Type: text/html; charset=utf-8",
               "Transfer-Encoding: chunked",
               "Connection: close",
@@ -473,9 +485,9 @@
               "Nel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
               "referrer-policy: strict-origin-when-cross-origin",
               "x-content-type-options: nosniff",
-              "Report-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=VFgEVUQG6kdG%2Bqi%2FC7V4wv%2Bmf9SvQcXJdGStYxPVzGUVG248%2BP%2FKKFmvO3ke%2BSGNJMUBJAhx29tPfeq5qcUW2w%2B7pA7nP6DF9hv01Gm5yDivASynyRYJZQ65UcgBrpFdQQChbg%3D%3D\"}]}",
+              "Report-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=qHZdnYGjIP10JDFaxpRX6D70ieds8%2B3yT6gtUGDgqCEinxjMrDwClKUM3q0PcbVNTeBiIzrE%2BC2dBKnnY2pD73IgfU%2FOIcPzKAV6OKUtE%2FgXADUr3eG%2FSD8Q%2BxXwhxrQM%2BWvDA%3D%3D\"}]}",
               "Server: cloudflare",
-              "CF-RAY: a6f366db0b36a372-SEA",
+              "CF-RAY: a6f36eabb8fb7640-SEA",
               "alt-svc: h3=\":443\"; ma=86400"
             ]
           }
@@ -532,7 +544,7 @@
       "measured": true,
       "summary": "TLSv1.3, cipher TLS_AES_256_GCM_SHA384, 0 finding(s)",
       "tool": "python ssl handshake (builtin)",
-      "duration_ms": 23,
+      "duration_ms": 32,
       "worst_severity": "info",
       "findings": [],
       "evidence": [
@@ -580,7 +592,7 @@
       "measured": true,
       "summary": "16 path(s) probed, 0 finding(s)",
       "tool": "HTTP GET probes (builtin)",
-      "duration_ms": 848,
+      "duration_ms": 836,
       "worst_severity": "info",
       "findings": [],
       "evidence": [
@@ -681,7 +693,7 @@
       "measured": true,
       "summary": "5 item(s) run, 1 not run, 0 finding(s); a clean pass is not claimed while items are unrun",
       "tool": "filesystem + git + HTTP (builtin)",
-      "duration_ms": 35,
+      "duration_ms": 56,
       "worst_severity": "info",
       "findings": [],
       "evidence": [
@@ -708,7 +720,7 @@
         {
           "kind": "http",
           "location": "https://kstudio.pages.dev",
-          "excerpt": "request id header present: a6f366e0e92d23f8-SEA"
+          "excerpt": "request id header present: a6f36eb18ab8289b-SEA"
         }
       ],
       "notes": [

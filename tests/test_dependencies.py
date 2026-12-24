@@ -3,7 +3,7 @@ import os
 import tempfile
 import unittest
 
-from attest.checks.dependencies import collect_packages
+from attest.checks.dependencies import _fixed_in, _severity, collect_packages
 
 
 class ManifestTests(unittest.TestCase):
@@ -33,3 +33,19 @@ class ManifestTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AdvisoryRecordTests(unittest.TestCase):
+    def test_fixed_version_is_read_from_the_record(self):
+        record = {"affected": [{"ranges": [{"events": [{"introduced": "0"}, {"fixed": "3.25.0"}]}]}]}
+        self.assertEqual(_fixed_in(record), ["3.25.0"])
+
+    def test_batch_record_without_ranges_yields_nothing(self):
+        self.assertEqual(_fixed_in({"id": "GHSA-x"}), [])
+
+    def test_severity_from_database_specific(self):
+        self.assertEqual(_severity({"database_specific": {"severity": "HIGH"}}), "high")
+        self.assertEqual(_severity({"database_specific": {"severity": "MODERATE"}}), "medium")
+
+    def test_severity_from_cvss_score(self):
+        self.assertEqual(_severity({"severity": [{"score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/9.8"}]}), "critical")

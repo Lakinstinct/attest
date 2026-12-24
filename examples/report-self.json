@@ -4,13 +4,13 @@
     "name": "attest",
     "version": "1.00"
   },
-  "generated_at": "2026-12-24T23:36:08Z",
-  "started_at": "2026-12-24T23:36:07Z",
-  "duration_ms": 876,
+  "generated_at": "2026-12-24T23:36:20Z",
+  "started_at": "2026-12-24T23:36:19Z",
+  "duration_ms": 742,
   "targets": {
     "repo": {
       "input": "https://github.com/Lakinstinct/attest",
-      "path": "/tmp/attest-clone-x06if2zq",
+      "path": "/tmp/attest-clone-unu8q0mt",
       "source": "clone",
       "remote": "https://github.com/Lakinstinct/attest",
       "branch": "main",
@@ -30,20 +30,19 @@
   },
   "overall": {
     "verdict": "not_measured",
-    "headline": "incomplete: 5 of 9 checks were not measured",
-    "measured": 4,
+    "headline": "incomplete: 4 of 9 checks were not measured",
+    "measured": 5,
     "not_measured": [
-      "dependencies",
       "rls",
       "headers",
       "tls",
       "routes"
     ],
     "counts": {
-      "pass": 2,
+      "pass": 3,
       "warn": 2,
       "fail": 0,
-      "not_measured": 5,
+      "not_measured": 4,
       "error": 0
     },
     "findings": 1
@@ -54,9 +53,9 @@
       "title": "Committed secrets and keys",
       "verdict": "pass",
       "measured": true,
-      "summary": "no secret matched 15 rules across 40 files (0 skipped: lockfiles, vendored, binary or over 1 MB)",
+      "summary": "no secret matched 15 rules across 41 files (0 skipped: lockfiles, vendored, binary or over 1 MB)",
       "tool": "builtin ruleset v1 (gitleaks not installed)",
-      "duration_ms": 54,
+      "duration_ms": 57,
       "worst_severity": "info",
       "findings": [],
       "evidence": [
@@ -195,17 +194,15 @@
     {
       "id": "dependencies",
       "title": "Dependency vulnerabilities",
-      "verdict": "not_measured",
-      "measured": false,
-      "summary": "no manifest with resolvable exact versions was found",
+      "verdict": "pass",
+      "measured": true,
+      "summary": "no third-party dependency is declared (pyproject.toml), so there is nothing to match against OSV",
       "tool": "OSV.dev querybatch (open API, no key)",
       "duration_ms": 0,
       "worst_severity": "info",
       "findings": [],
       "evidence": [],
-      "notes": [
-        "no manifest with resolvable exact versions was found"
-      ]
+      "notes": []
     },
     {
       "id": "licences",
@@ -239,7 +236,7 @@
       "measured": true,
       "summary": "9 of 9 standard items present, 1 finding(s)",
       "tool": "git + filesystem (builtin)",
-      "duration_ms": 9,
+      "duration_ms": 10,
       "worst_severity": "low",
       "findings": [
         {
@@ -254,9 +251,9 @@
               "excerpt": "(no merge commit in the last 200)",
               "detail": {
                 "recent": [
+                  "2b64efe check(dependencies): a standard-library project has nothing to match, and says so",
                   "8acaea0 ci: say why 3.9 is not in the matrix",
-                  "f66bc12 ci: test on 3.10-3.13; the runner has no 3.9 build",
-                  "34ed3d7 V1.00: report polish, false-positive filters, evidence rendering"
+                  "f66bc12 ci: test on 3.10-3.13; the runner has no 3.9 build"
                 ]
               }
             }
@@ -280,9 +277,9 @@
           "excerpt": "(no merge commit in the last 200)",
           "detail": {
             "recent": [
+              "2b64efe check(dependencies): a standard-library project has nothing to match, and says so",
               "8acaea0 ci: say why 3.9 is not in the matrix",
-              "f66bc12 ci: test on 3.10-3.13; the runner has no 3.9 build",
-              "34ed3d7 V1.00: report polish, false-positive filters, evidence rendering"
+              "f66bc12 ci: test on 3.10-3.13; the runner has no 3.9 build"
             ]
           }
         }
@@ -365,7 +362,7 @@
         {
           "kind": "command",
           "location": "git ls-files",
-          "excerpt": "no tracked .env file among 40 files"
+          "excerpt": "no tracked .env file among 41 files"
         },
         {
           "kind": "file",

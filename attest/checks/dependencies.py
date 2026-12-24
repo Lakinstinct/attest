@@ -215,15 +215,21 @@ class DependencyCheck(Check):
                     vulns.append((pkg, vuln))
 
         lookups = [0]
+        enriched = []
+        for pkg, vuln in vulns:
+            if not _fixed_in(vuln) and lookups[0] < 40:
+                lookups[0] += 1
+                full = _fetch_vuln(vuln.get("id", ""))
+                if full:
+                    vuln = full
+            enriched.append((pkg, vuln))
+        vulns = enriched
+
         for pkg, vuln in vulns:
             sev = _severity(vuln)
             fixed = _fixed_in(vuln)
             aliases = ", ".join(vuln.get("aliases") or []) or "-"
             summary_text = (vuln.get("summary") or vuln.get("details") or "").strip()
-            if not summary_text and lookups[0] < 10:
-                lookups[0] += 1
-                detail = _fetch_vuln(vuln.get("id", ""))
-                summary_text = (detail.get("summary") or detail.get("details") or "").strip()
             summary_text = " ".join(summary_text.split())[:240]
             ev = self.observe(
                 "metadata",
